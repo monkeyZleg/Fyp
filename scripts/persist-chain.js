@@ -84,6 +84,8 @@ subtask(TASK_NODE_GET_PROVIDER, async (args, hre, runSuper) => {
     console.log(`Restored ${blocks.length - 1} blocks from ${path.relative(process.cwd(), FILE)}\n`);
   }
   fs.mkdirSync(path.dirname(FILE), { recursive: true });
+  // An editor that trims the final newline would glue the next block onto the last line.
+  if (fs.existsSync(FILE) && !fs.readFileSync(FILE, "utf8").endsWith("\n")) fs.appendFileSync(FILE, "\n");
   await record(provider, request, blocks.length);
   await request("hardhat_setLoggingEnabled", [true]);
   return provider;
